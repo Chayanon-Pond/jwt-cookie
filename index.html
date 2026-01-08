@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div>
+        <h2>Login</h2>
+        
+        Email:<input type="text" name="email"></input>
+        password:<input type="password" name="password"></input> 
+        <button type="button" onclick="login()">Login</button>
+        <button type="button" onclick="getUsers()">Getusrs</button>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.7/axios.min.js"></script>
+        <script>
+            const login  = async () =>{
+                try{
+                    const email = document.getElementsByName("email")[0].value;
+                    const password = document.getElementsByName("password")[0].value;
+                     const response = await axios.post("http://localhost:8000/login", {
+                        email,
+                        password
+                    },{
+                        withCredentials: true
+                    })
+                    console.log(response.data);
+                }
+                catch(err){
+                    console.log(err);
+                }
+            }
+            const getUsers  = async () =>{
+                try{
+                     const response = await axios.get("http://localhost:8000/users", {
+                        withCredentials: true
+                    },)
+                    console.log(response.data);
+                }
+                catch(err){
+                    console.log(err);
+                }
+            }
+          
+        </script>
+        
+    </div>
+  </body>
+</html>
